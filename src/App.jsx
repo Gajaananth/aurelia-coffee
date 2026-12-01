@@ -254,7 +254,7 @@ function Gallery() {
       </ScrollReveal>
       <div className="gallery-grid">
         {images.map(([image, alt], index) => (
-          <ScrollReveal className={`gallery-item gallery-item-${index + 1}`} key={image} delay={index * 0.06}>
+          <ScrollReveal className={`gallery-item gallery-item-${index + 1} glass-card`} key={image} delay={index * 0.06}>
             <Photo id={image} alt={alt} className="gallery-photo" size="800" />
           </ScrollReveal>
         ))}
