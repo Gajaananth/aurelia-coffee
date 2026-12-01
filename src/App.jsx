@@ -6,28 +6,35 @@ import Navbar from './components/Navbar.jsx';
 import ScrollReveal from './components/ScrollReveal.jsx';
 import FullPageCoffeeStage from './experience/CoffeeExperience.jsx';
 import { SCENES } from './experience/scenesConfig.js';
+import OrderSection from './sections/OrderSection.jsx';
 
 const coffee = [
   {
     number: '01',
+    id: 'velvet-espresso',
     name: 'Velvet Espresso',
     notes: 'Dark chocolate · toasted hazelnut · orange',
     image: 'photo-1510707577719-ae7c14805e3a',
     tag: 'A slow morning',
+    priceCents: 1800,
   },
   {
     number: '02',
+    id: 'golden-hour',
     name: 'Golden Hour',
     notes: 'Caramel · almond · a little bit of sunshine',
     image: 'photo-1461023058943-07fcbe16d735',
     tag: 'Our house favourite',
+    priceCents: 1800,
   },
   {
     number: '03',
+    id: 'midnight-mocha',
     name: 'Midnight Mocha',
     notes: 'Cocoa · ripe cherry · soft vanilla',
     image: 'photo-1570968915860-54d5c301fa9f',
     tag: 'For the in-between',
+    priceCents: 1800,
   },
 ];
 
@@ -155,7 +162,7 @@ function Marquee() {
   );
 }
 
-function Collection() {
+function Collection({ quantities, totalQuantity, onAdd }) {
   const scene = SCENES[3];
 
   return (
@@ -170,7 +177,7 @@ function Collection() {
       <div className="coffee-grid">
         {coffee.map((item, index) => (
           <ScrollReveal className={`coffee-card coffee-card-${index + 1} glass-card`} delay={index * 0.1} key={item.number}>
-            <a href="#contact" className="coffee-card-link" aria-label={`Discover ${item.name}`}>
+            <div className="coffee-card-link">
               <div className="coffee-image-wrap">
                 <Photo id={item.image} alt={`${item.name} coffee`} className="coffee-image" size="900" />
                 <span className="coffee-number">{item.number}</span>
@@ -181,13 +188,24 @@ function Collection() {
                 <div><h3>{item.name}</h3><p>{item.notes}</p></div>
                 <span className="coffee-price">From $18</span>
               </div>
-            </a>
+              <button
+                className="button button-dark coffee-order-button"
+                type="button"
+                disabled={totalQuantity >= 12}
+                onClick={() => onAdd(item.id)}
+              >
+                {totalQuantity >= 12
+                  ? 'Order limit reached'
+                  : quantities[item.id] ? `Add another · ${quantities[item.id]} in order` : 'Add to order'}
+                <ArrowRight size={15} />
+              </button>
+            </div>
           </ScrollReveal>
         ))}
       </div>
       <div className="collection-foot">
         <span>Small batches. Big feelings.</span>
-        <a className="underlined-link" href="#story">Continue the pour <ArrowRight size={15} /></a>
+        <a className="underlined-link" href="#order">Continue to your order <ArrowRight size={15} /></a>
       </div>
     </section>
   );
@@ -298,6 +316,25 @@ function Footer() {
 
 export default function App() {
   const mainRef = useRef(null);
+  const [quantities, setQuantities] = useState({});
+
+  function addToOrder(productId, change = 1) {
+    setQuantities((current) => {
+      const nextQuantity = (current[productId] || 0) + change;
+      const currentTotal = Object.values(current).reduce((total, quantity) => total + quantity, 0);
+      if (nextQuantity <= 0) {
+        const next = { ...current };
+        delete next[productId];
+        return next;
+      }
+      if (nextQuantity > 12 || currentTotal + change > 12) return current;
+      return { ...current, [productId]: nextQuantity };
+    });
+  }
+
+  function clearOrder() {
+    setQuantities({});
+  }
 
   return (
     <>
@@ -308,7 +345,17 @@ export default function App() {
         <GrindingChapter />
         <PreparationChapter />
         <Marquee />
-        <Collection />
+        <Collection
+          quantities={quantities}
+          totalQuantity={Object.values(quantities).reduce((total, quantity) => total + quantity, 0)}
+          onAdd={addToOrder}
+        />
+        <OrderSection
+          products={coffee}
+          quantities={quantities}
+          onQuantityChange={addToOrder}
+          onClearOrder={clearOrder}
+        />
         <Story />
         <Gallery />
         <Contact />

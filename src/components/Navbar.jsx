@@ -47,12 +47,12 @@ export default function Navbar() {
         {links.map(([label, href]) => (
           <a key={href} href={href} onClick={closeMenu}>{label}</a>
         ))}
-        <a className="nav-order-mobile" href="#collection" onClick={closeMenu}>
+        <a className="nav-order-mobile" href="#order" onClick={closeMenu}>
           Order Now <ShoppingBag size={14} />
         </a>
       </nav>
 
-      <a className="nav-order-pill" href="#collection" onClick={closeMenu}>
+      <a className="nav-order-pill" href="#order" onClick={closeMenu}>
         Order Now <ShoppingBag size={14} />
       </a>
     </header>

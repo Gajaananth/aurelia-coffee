@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "aurelia-coffee-orders-api-gajaananth08",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-11-25",
+  "workers_dev": true,
+  "d1_databases": [
+    {
+      "binding": "ORDERS_DB",
+      "database_name": "aurelia-coffee-orders-gajaananth08",
+      "database_id": "1dcde697-ce64-4fca-a6a0-e28f1cf41477",
+      "migrations_dir": "worker/migrations"
+    }
+  ]
+}

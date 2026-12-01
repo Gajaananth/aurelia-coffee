@@ -5,9 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:worker": "wrangler dev --config wrangler.jsonc --port 8787",
     "build": "vite build",
     "preview": "vite preview",
-    "deploy:firebase": "npm run build && firebase deploy --only hosting"
+    "deploy:firebase": "npm run build && firebase deploy --only hosting",
+    "deploy:worker": "wrangler d1 migrations apply aurelia-coffee-orders-gajaananth08 --remote --config wrangler.jsonc && wrangler deploy --config wrangler.jsonc",
+    "migrate:worker:local": "wrangler d1 migrations apply aurelia-coffee-orders-gajaananth08 --local --config wrangler.jsonc"
   },
   "dependencies": {
     "@react-three/drei": "^9.122.0",
