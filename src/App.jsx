@@ -7,6 +7,7 @@ import ScrollReveal from './components/ScrollReveal.jsx';
 import FullPageCoffeeStage from './experience/CoffeeExperience.jsx';
 import { SCENES } from './experience/scenesConfig.js';
 import OrderSection from './sections/OrderSection.jsx';
+import formatLkr from './currency.js';
 
 const coffee = [
   {
@@ -16,7 +17,7 @@ const coffee = [
     notes: 'Dark chocolate · toasted hazelnut · orange',
     image: 'photo-1510707577719-ae7c14805e3a',
     tag: 'A slow morning',
-    priceCents: 1800,
+    priceCents: 40000,
   },
   {
     number: '02',
@@ -25,7 +26,7 @@ const coffee = [
     notes: 'Caramel · almond · a little bit of sunshine',
     image: 'photo-1461023058943-07fcbe16d735',
     tag: 'Our house favourite',
-    priceCents: 1800,
+    priceCents: 50000,
   },
   {
     number: '03',
@@ -34,7 +35,7 @@ const coffee = [
     notes: 'Cocoa · ripe cherry · soft vanilla',
     image: 'photo-1570968915860-54d5c301fa9f',
     tag: 'For the in-between',
-    priceCents: 1800,
+    priceCents: 60000,
   },
 ];
 
@@ -186,7 +187,7 @@ function Collection({ quantities, totalQuantity, onAdd }) {
               </div>
               <div className="coffee-card-copy">
                 <div><h3>{item.name}</h3><p>{item.notes}</p></div>
-                <span className="coffee-price">From $18</span>
+                <span className="coffee-price">From {formatLkr(item.priceCents)}</span>
               </div>
               <button
                 className="button button-dark coffee-order-button"

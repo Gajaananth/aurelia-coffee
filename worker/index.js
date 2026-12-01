@@ -6,9 +6,9 @@ const ALLOWED_ORIGINS = new Set([
 ]);
 
 const PRODUCTS = new Map([
-  ['velvet-espresso', { name: 'Velvet Espresso', unitPriceCents: 1800 }],
-  ['golden-hour', { name: 'Golden Hour', unitPriceCents: 1800 }],
-  ['midnight-mocha', { name: 'Midnight Mocha', unitPriceCents: 1800 }],
+  ['velvet-espresso', { name: 'Velvet Espresso', unitPriceCents: 40000 }],
+  ['golden-hour', { name: 'Golden Hour', unitPriceCents: 50000 }],
+  ['midnight-mocha', { name: 'Midnight Mocha', unitPriceCents: 60000 }],
 ]);
 
 function jsonResponse(body, status, origin) {

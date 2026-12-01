@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import ScrollReveal from '../components/ScrollReveal.jsx';
+import formatLkr from '../currency.js';
 
 function SectionTitle({ eyebrow, title, copy }) {
   return (
@@ -90,7 +91,7 @@ export default function OrderSection({ products, quantities, onQuantityChange, o
                 <li className="order-item" key={item.id}>
                   <div>
                     <span className="order-item-name">{item.name}</span>
-                    <span className="order-item-price">${(item.priceCents / 100).toFixed(2)} each</span>
+                    <span className="order-item-price">{formatLkr(item.priceCents)} each</span>
                   </div>
                   <div className="quantity-control" aria-label={`${item.name} quantity`}>
                     <button
@@ -107,7 +108,7 @@ export default function OrderSection({ products, quantities, onQuantityChange, o
                     >+</button>
                   </div>
                   <strong className="order-item-total">
-                    ${((item.priceCents * quantities[item.id]) / 100).toFixed(2)}
+                    {formatLkr(item.priceCents * quantities[item.id])}
                   </strong>
                 </li>
               ))}
@@ -117,7 +118,7 @@ export default function OrderSection({ products, quantities, onQuantityChange, o
           )}
           <div className="order-total">
             <span>Estimated subtotal</span>
-            <strong>${(totalCents / 100).toFixed(2)}</strong>
+            <strong>{formatLkr(totalCents)}</strong>
           </div>
           <p className="order-disclaimer">Prices are placeholders. No payment is collected here; we’ll confirm final pricing and any delivery details with you.</p>
         </div>
